@@ -166,7 +166,7 @@ jobs:
     needs: [resolve, tag]
     # `tag` is skipped for a pushed tag; only its failure stops the release.
     if: ${{ !cancelled() && needs.resolve.outputs.release == 'true' && needs.tag.result != 'failure' }}
-    uses: krateo-platformops/.github/.github/workflows/release-oci.yaml@f6185ef0a8161a4201217d6ce0953718fc736fe0 # 1.1.0
+    uses: krateo-platformops/.github/.github/workflows/release-oci.yaml@705b79c738b9ccb78b5070abfe344d3b18850e44 # 2.2.0
     permissions:
       contents: read
       packages: write
@@ -174,6 +174,7 @@ jobs:
       chart_version: ${{ needs.resolve.outputs.version }}
       oci_repo: ${{ needs.resolve.outputs.oci_repo }}
       chart_root: "."
+      index_channel: none
 
   # After the push, deliberately: the chart is the release, and an asset problem must never stop it
   # from shipping. The release carries the registration file stamped with the version it registers,
